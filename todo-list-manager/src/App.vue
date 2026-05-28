@@ -1,7 +1,14 @@
 <script setup>
   import FramworksOverview from './components/FrameworksOverview.vue'
 import TodoFilter from './components/TodoFilter.vue';
-  //import { ref } from 'vue'
+import { ref } from 'vue'
+import TodoInput from './components/TodoInput.vue';
+const filterText = ref('')
+const lastAddedTodo = ref('')
+function addTodo(todo){
+  lastAddedTodo.value = todo
+  console.log(lastAddedTodo.value)
+}
 </script>
 
 <template>
@@ -12,9 +19,9 @@ import TodoFilter from './components/TodoFilter.vue';
       A Full-Stack-Style app built topic by topic</p>
   </header>
   <FramworksOverview />
-  <TodoInput />
   <section class="todo-section">
     <TodoFilter @filter-change="filterText = $event"/>
+    <TodoInput @add-todo="addTodo"/>
   </section>
   </main>
 </template>
