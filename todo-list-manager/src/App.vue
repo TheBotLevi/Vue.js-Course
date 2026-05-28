@@ -1,17 +1,21 @@
 <script setup>
-
+  import FramworksOverview from './components/FrameworksOverview.vue'
+import TodoFilter from './components/TodoFilter.vue';
+  //import { ref } from 'vue'
 </script>
 
 <template>
-  <header>
-    
-    <div class="wrapper">
-      
-    </div>
+  <main class="app">
+    <header class="app-header">
+    <h1>Vue TODO </h1>
+    <p class="subtitle">
+      A Full-Stack-Style app built topic by topic</p>
   </header>
-
-  <main>
-    
+  <FramworksOverview />
+  <TodoInput />
+  <section class="todo-section">
+    <TodoFilter @filter-change="filterText = $event"/>
+  </section>
   </main>
 </template>
 

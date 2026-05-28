@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <!-- <link rel="stylesheet" href="styles.css"> -->
+</head>
+<body>
+    <div id="app">
+        <h1> {{ title }} </h1>
+        <p> {{ description }} </p>
+        <button @click="count++">Click here vro</button>
+        <p>Count: {{ count }} </p>
+        <h2>Search</h2>
+        <input v-model="search" placeholder="Search..."/>
+        <p v-if="search">You are searching for: {{ search }} </p>
+        <li v-for="item in filteredItems" :key="item.id">{{ item.name }}</li>
+    </div>
+    <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
+    <script>
+        const { createApp, ref } = Vue;
+
+        createApp({
+            setup() {
+                const title = ref('My clicker VRO!');
+                const description = ref('A simple clicker app built with Vue.js');
+                const count = ref(0);
+                const search = ref('');
+
+                return { title, description, count, search };
+            }
+        }).mount('#app');
+    </script>
+</body>
+</html>

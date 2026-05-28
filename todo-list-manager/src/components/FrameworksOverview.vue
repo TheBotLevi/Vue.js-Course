@@ -13,7 +13,8 @@
             <div
                 v-for="fw in frameworks"
                 class="framework-card"
-                :key="fw.name">
+                :key="fw.name"
+                :class="{ highlight : fw.name === 'Vue' }">
                 <span class="fw-name">{{ fw.name }}</span>
                 <span class="fw-made">{{ fw.madeBy }}</span>
                 <span class="fw-desc">{{ fw.description }}</span>
@@ -21,6 +22,3 @@
         </div>
     </section>
 </template>
-
-<style scoped>
-</style>
